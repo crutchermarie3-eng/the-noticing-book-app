@@ -1,0 +1,17 @@
+entrypoint = "main.sh"
+modules = ["bash", "nodejs-20"]
+
+[nix]
+channel = "stable-24_05"
+
+[deployment]
+run = ["sh", "-c", "cd montessori-notes && npm run start"]
+deploymentTarget = "cloudrun"
+build = ["sh", "-c", "cd montessori-notes && npm ci && npm run build"]
+
+[agent]
+expertMode = true
+
+[[ports]]
+localPort = 3000
+externalPort = 80
